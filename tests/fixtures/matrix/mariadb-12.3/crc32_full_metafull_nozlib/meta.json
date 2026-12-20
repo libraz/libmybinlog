@@ -3,7 +3,7 @@
   "image": "mariadb:12.3",
   "version": "12.3",
   "config": "crc32_full_metafull_nozlib",
-  "server_version": "12.3.3-MariaDB-ubu2404-log",
+  "server_version": "12.3.4-MariaDB-ubu2404-log",
   "settings": {
     "binlog_checksum": "CRC32",
     "binlog_row_image": "FULL",

@@ -3,7 +3,7 @@
   "image": "mariadb:10.11",
   "version": "10.11",
   "config": "crc32_noblob_metafull_zlib",
-  "server_version": "10.11.19-MariaDB-ubu2204-log",
+  "server_version": "10.11.20-MariaDB-ubu2204-log",
   "settings": {
     "binlog_checksum": "CRC32",
     "binlog_row_image": "NOBLOB",

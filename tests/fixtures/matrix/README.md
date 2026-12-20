@@ -25,7 +25,7 @@ compression, which is the configuration the products require. Each model's
 | Flavor | Versions | Configs |
 |---|---|---|
 | MySQL | 8.4, 9.7, 26.10 | 15 (8.4: 6, 9.7: 5, 26.10: 4) |
-| MariaDB | 10.11, 11.4, 11.8, 12.3, 13.0 | 18 (10.11: 4, 11.4: 3, 11.8: 4, 12.3: 4, 13.0: 3) |
+| MariaDB | 10.11, 11.4, 11.8, 12.3, 13.1 | 18 (10.11: 4, 11.4: 3, 11.8: 4, 12.3: 4, 13.1: 3) |
 
 ## Capturing
 

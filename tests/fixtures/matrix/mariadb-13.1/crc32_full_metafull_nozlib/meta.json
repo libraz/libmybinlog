@@ -1,9 +1,9 @@
 {
   "flavor": "mariadb",
-  "image": "mariadb:13.0",
-  "version": "13.0",
+  "image": "mariadb:13.1",
+  "version": "13.1",
   "config": "crc32_full_metafull_nozlib",
-  "server_version": "13.0.2-MariaDB-ubu2604-log",
+  "server_version": "13.1.2-MariaDB-ubu2604-log",
   "settings": {
     "binlog_checksum": "CRC32",
     "binlog_row_image": "FULL",

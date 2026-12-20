@@ -3,7 +3,7 @@
   "image": "mariadb:11.8",
   "version": "11.8",
   "config": "none_minimal_metafull_zlib",
-  "server_version": "11.8.9-MariaDB-ubu2404-log",
+  "server_version": "11.8.10-MariaDB-ubu2404-log",
   "settings": {
     "binlog_checksum": "NONE",
     "binlog_row_image": "MINIMAL",

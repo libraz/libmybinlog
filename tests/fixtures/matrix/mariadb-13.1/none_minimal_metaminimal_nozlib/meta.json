@@ -1,22 +1,22 @@
 {
   "flavor": "mariadb",
-  "image": "mariadb:13.0",
-  "version": "13.0",
-  "config": "none_noblob_metaminimal_zlib",
-  "server_version": "13.0.2-MariaDB-ubu2604-log",
+  "image": "mariadb:13.1",
+  "version": "13.1",
+  "config": "none_minimal_metaminimal_nozlib",
+  "server_version": "13.1.2-MariaDB-ubu2604-log",
   "settings": {
     "binlog_checksum": "NONE",
-    "binlog_row_image": "NOBLOB",
+    "binlog_row_image": "MINIMAL",
     "binlog_row_metadata": "MINIMAL",
-    "log_bin_compress": "ON"
+    "log_bin_compress": "OFF"
   },
   "server_settings": {
     "binlog_checksum": "NONE",
-    "binlog_row_image": "NOBLOB",
+    "binlog_row_image": "MINIMAL",
     "binlog_row_metadata": "MINIMAL",
     "binlog_format": "ROW",
-    "log_bin_compress": "ON",
-    "log_bin_compress_min_len": 10,
+    "log_bin_compress": "OFF",
+    "log_bin_compress_min_len": 256,
     "binlog_annotate_row_events": "ON",
     "column_compression_threshold": 100,
     "server_id": 1,
@@ -27,11 +27,10 @@
     "--log-bin=binlog",
     "--binlog-format=ROW",
     "--binlog-checksum=NONE",
-    "--binlog-row-image=NOBLOB",
+    "--binlog-row-image=MINIMAL",
     "--binlog-row-metadata=MINIMAL",
     "--binlog-annotate-row-events=ON",
-    "--log-bin-compress=ON",
-    "--log-bin-compress-min-len=10"
+    "--log-bin-compress=OFF"
   ],
   "workload": "workload_mariadb.sql",
   "database": "mx",

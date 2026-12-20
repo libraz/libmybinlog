@@ -20,11 +20,11 @@ Each row is one server version and the values its captures cover. "Configuration
 | MySQL | 8.4 | `8.4.13` | 6 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zstd | OFF, ON |
 | MySQL | 9.7 | `9.7.4` | 5 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zstd | OFF, ON |
 | MySQL | 26.10 | `26.10.0` | 4 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zstd | OFF, ON |
-| MariaDB | 10.11 | `10.11.19-MariaDB-ubu2204-log` | 4 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zlib | - |
-| MariaDB | 11.4 | `11.4.13-MariaDB-ubu2404-log` | 3 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zlib | - |
-| MariaDB | 11.8 | `11.8.9-MariaDB-ubu2404-log` | 4 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zlib | - |
-| MariaDB | 12.3 | `12.3.3-MariaDB-ubu2404-log` | 4 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zlib | - |
-| MariaDB | 13.0 | `13.0.2-MariaDB-ubu2604-log` | 3 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zlib | - |
+| MariaDB | 10.11 | `10.11.20-MariaDB-ubu2204-log` | 4 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zlib | - |
+| MariaDB | 11.4 | `11.4.14-MariaDB-ubu2404-log` | 3 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zlib | - |
+| MariaDB | 11.8 | `11.8.10-MariaDB-ubu2404-log` | 4 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zlib | - |
+| MariaDB | 12.3 | `12.3.4-MariaDB-ubu2404-log` | 4 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zlib | - |
+| MariaDB | 13.1 | `13.1.2-MariaDB-ubu2604-log` | 3 | NONE, CRC32 | FULL, MINIMAL, NOBLOB | MINIMAL, FULL | OFF, zlib | - |
 <!-- compat:summary:end -->
 
 ## Configurations
@@ -64,9 +64,9 @@ One row per capture. Compression is `zstd` for MySQL `binlog_transaction_compres
 | MariaDB | 12.3 | CRC32 | FULL | FULL | OFF | - |
 | MariaDB | 12.3 | CRC32 | MINIMAL | MINIMAL | OFF | - |
 | MariaDB | 12.3 | CRC32 | NOBLOB | FULL | zlib | - |
-| MariaDB | 13.0 | NONE | MINIMAL | MINIMAL | OFF | - |
-| MariaDB | 13.0 | NONE | NOBLOB | MINIMAL | zlib | - |
-| MariaDB | 13.0 | CRC32 | FULL | FULL | OFF | - |
+| MariaDB | 13.1 | NONE | MINIMAL | MINIMAL | OFF | - |
+| MariaDB | 13.1 | NONE | NOBLOB | MINIMAL | zlib | - |
+| MariaDB | 13.1 | CRC32 | FULL | FULL | OFF | - |
 <!-- compat:configs:end -->
 
 The configurations are a pairwise covering set over checksum, row image, row metadata, compression, PARTIAL_JSON and version, plus one capture per version with CRC32, FULL row image, FULL row metadata and no compression. Every pair of values appears in some capture; not every combination does.
