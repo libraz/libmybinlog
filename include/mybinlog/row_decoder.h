@@ -159,12 +159,12 @@ struct RowsEvent {
  *   min(precision, 38), ENUM size outside 1..2, SET outside 1..8, BIT wider
  *   than 64); kMalformedValue for a value no server writes (DATE/DATETIME
  *   month > 12, day > 31, hour > 23, minute or second > 59, year > 9999, a
- *   negative DATETIME, TIME hour > 838, microsecond > 999999, a zero TIMESTAMP
- *   with a fraction, a DECIMAL digit group past its digit count, a COMPRESSED
- *   header of method 0 with low bits set, a compressed value with trailing
- *   input, an original length of 0 or above the column's maximum, or a corrupt
- *   stream); kUnsupported for a type code that is not a rows event, a column type the codec does
- * not decode, or an unknown compression method; kLimitExceeded when a value exceeds
+ *   negative DATETIME, TIME hour > 838, microsecond > 999999, a DECIMAL digit
+ *   group past its digit count, a COMPRESSED header of method 0 with low bits
+ *   set, a compressed value with trailing input, an original length of 0 or
+ *   above the column's maximum, or a corrupt stream); kUnsupported for a type
+ *   code that is not a rows event, a column type the codec does not decode, or
+ *   an unknown compression method; kLimitExceeded when a value exceeds
  *   DecodeOptions::max_value_bytes or max_decompressed_bytes or the budget
  *   runs out. Reentrant; concurrent calls must not share a DecodeBudget.
  */

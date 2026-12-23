@@ -56,7 +56,7 @@ MariaDB's INET4, INET6 and UUID types are logged as binary strings and come back
 - **Floating point.** FLOAT is widened to double, so a FLOAT value compares exactly only after converting back with `static_cast<float>(value.d)`. NaN and infinities pass through.
 - **DECIMAL.** Exact decimal text with exactly `scale` fraction digits, such as `"-12.50"`. Negative zero (`"-0.00"`) is kept as written.
 - **DATE, DATETIME, TIME.** Calendar and clock fields in `Temporal`. Zero and partial-zero dates (`0000-00-00`, `2024-05-00`) are returned as their fields, never as NULL. `Temporal::negative` is used by TIME only, whose `hour` runs to 838. `fsp` is the declared fractional-second precision and `microsecond` the fraction.
-- **TIMESTAMP.** Seconds since the epoch in UTC, plus `microsecond` and `fsp`. No time zone is applied. The zero timestamp stays `epoch_seconds == 0`.
+- **TIMESTAMP.** Seconds since the epoch in UTC, plus `microsecond` and `fsp`. No time zone is applied. The zero timestamp is `epoch_seconds == 0` with `microsecond == 0`; a nonzero `microsecond` there is an instant in the first second of 1970.
 - **YEAR.** 0 for the zero year, otherwise 1901 to 2155.
 - **ENUM.** The 1-based ordinal of the label; 0 is the empty value an invalid insert stores.
 - **SET.** A bitmask where bit n is the n-th declared member, counting from 0.

@@ -154,8 +154,6 @@ Status DecodeTimestamp2(const uint8_t* data, uint32_t fsp, Value* out) {
   const uint32_t seconds = ReadU32Be(data);
   const uint64_t micros = UnsignedFractionMicros(ReadBe(data + 4, FractionBytes(fsp)), fsp);
   if (micros > kMaxMicrosecond) return Status::kMalformedValue;
-  // Wire 0 is the zero timestamp; no instant within the first second exists.
-  if (seconds == 0 && micros != 0) return Status::kMalformedValue;
   out->kind = Value::Kind::kTimestamp;
   out->epoch_seconds = seconds;
   out->microsecond = static_cast<uint32_t>(micros);

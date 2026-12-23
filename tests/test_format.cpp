@@ -179,6 +179,7 @@ TEST(CodecFormat, DateDatetimeAndTime) {
 }
 
 TEST(CodecFormat, TimestampIsUtc) {
+  EXPECT_EQ(Format(Timestamp(0, 1, 6)), "1970-01-01 00:00:00.000001");
   EXPECT_EQ(Format(Timestamp(1, 0, 6)), "1970-01-01 00:00:01.000000");
   EXPECT_EQ(Format(Timestamp(2147483647, 999999, 6)), "2038-01-19 03:14:07.999999");
   EXPECT_EQ(Format(Timestamp(2147483647, 0, 0)), "2038-01-19 03:14:07");

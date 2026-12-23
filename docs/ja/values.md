@@ -56,7 +56,7 @@ MariaDB の INET4、INET6、UUID 型はバイナリ文字列としてログに�
 - **浮動小数点数。** FLOAT は double に拡張するので、FLOAT の値を正確に比べるには `static_cast<float>(value.d)` で戻してから比べます。NaN と無限大はそのまま通ります。
 - **DECIMAL。** `"-12.50"` のように、小数部がちょうど `scale` 桁の正確な 10 進テキストです。負のゼロ（`"-0.00"`）も書かれたまま保ちます。
 - **DATE、DATETIME、TIME。** `Temporal` の暦と時刻のフィールドです。ゼロの日付や一部がゼロの日付（`0000-00-00`、`2024-05-00`）もフィールドのまま返し、NULL にはしません。`Temporal::negative` は TIME だけが使い、TIME の `hour` は 838 まであります。`fsp` は宣言された秒の小数部の精度、`microsecond` は小数部です。
-- **TIMESTAMP。** UTC のエポック秒に、`microsecond` と `fsp` が加わります。タイムゾーンは適用しません。ゼロのタイムスタンプは `epoch_seconds == 0` のままです。
+- **TIMESTAMP。** UTC のエポック秒に、`microsecond` と `fsp` が加わります。タイムゾーンは適用しません。ゼロのタイムスタンプは `epoch_seconds` と `microsecond` がともに 0 の値です。`microsecond` が 0 でなければ、1970 年の最初の 1 秒の中の時刻を表します。
 - **YEAR。** ゼロの年は 0、それ以外は 1901 から 2155 です。
 - **ENUM。** ラベルの 1 始まりの序数です。0 は不正な挿入で格納される空の値です。
 - **SET。** ビット n が宣言順で n 番目（0 から数える）のメンバを表すビットマスクです。

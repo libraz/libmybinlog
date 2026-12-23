@@ -38,8 +38,8 @@ namespace mybinlog {
  *   leading '-' when negative and at least two hour digits (up to 838). Zero
  *   and partial-zero dates print their zeros (`0000-00-00`, `2024-05-00`).
  * - kTimestamp: the UTC date and time in kDateTime's form, so it equals the
- *   server's text under `time_zone='+00:00'`; wire 0 prints the zero
- *   timestamp `0000-00-00 00:00:00` with `fsp` zero fraction digits.
+ *   server's text under `time_zone='+00:00'`; seconds and fraction both 0
+ *   print the zero timestamp `0000-00-00 00:00:00` with `fsp` fraction digits.
  * - kYear: four digits; the zero year prints "0000".
  * - kBit, kEnum, kSet: the number, as `CAST(col AS UNSIGNED)` shows it (the
  *   text protocol itself sends BIT as raw bytes and ENUM/SET as labels; use

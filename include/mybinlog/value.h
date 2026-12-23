@@ -51,7 +51,7 @@ struct Value {
     kDate,       ///< DATE in #t.
     kDateTime,   ///< DATETIME in #t.
     kTime,       ///< TIME in #t.
-    kTimestamp,  ///< TIMESTAMP in #epoch_seconds, #microsecond and #fsp; wire 0 stays 0.
+    kTimestamp,  ///< TIMESTAMP in #epoch_seconds, #microsecond and #fsp; 0 and 0 is the zero value.
     kYear,       ///< YEAR in #u: 0 for the zero year, else 1901..2155.
     kEnum,       ///< ENUM ordinal in #u (0 is the empty value, labels are 1-based).
     kSet,        ///< SET member bitmask in #u (bit n is label n).

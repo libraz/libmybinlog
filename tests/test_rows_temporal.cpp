@@ -715,11 +715,12 @@ TEST(CodecRowsTemporal, Timestamp2) {
   ASSERT_EQ(DecodeOne(Column(ColumnType::kTimestamp2, 6), Bytes(7, 0), &value), Status::kOk);
   EXPECT_EQ(value.epoch_seconds, 0);
   EXPECT_EQ(value.microsecond, 0u);
-  // ... but nothing lies inside its first second.
-  Bytes zero_with_fraction(7, 0);
-  zero_with_fraction.back() = 1;
-  EXPECT_EQ(DecodeOne(Column(ColumnType::kTimestamp2, 6), zero_with_fraction, &value),
-            Status::kMalformedValue);
+  // ... while a fraction in the first second is an instant the servers store.
+  Bytes first_microsecond(7, 0);
+  first_microsecond.back() = 1;
+  ASSERT_EQ(DecodeOne(Column(ColumnType::kTimestamp2, 6), first_microsecond, &value), Status::kOk);
+  EXPECT_EQ(value.epoch_seconds, 0);
+  EXPECT_EQ(value.microsecond, 1u);
 }
 
 }  // namespace
