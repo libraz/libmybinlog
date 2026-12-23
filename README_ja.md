@@ -29,7 +29,7 @@ include(FetchContent)
 FetchContent_Declare(
   libmybinlog
   GIT_REPOSITORY https://github.com/libraz/libmybinlog.git
-  GIT_TAG v0.3.2
+  GIT_TAG v0.3.3
 )
 FetchContent_MakeAvailable(libmybinlog)
 
