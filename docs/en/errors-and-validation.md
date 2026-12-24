@@ -1,6 +1,6 @@
 # Errors and validation
 
-No libmybinlog function throws an exception of its own. The library is compiled with exception support, so a failed memory allocation inside it reaches the caller as `std::bad_alloc`. Every fallible function returns a `mybinlog::Status` (`mybinlog/status.h`) and delivers its result through a trailing out pointer, which it leaves untouched on failure unless its documentation says otherwise. Functions that return a `Status` are `[[nodiscard]]`.
+No libmybinlog function throws an exception of its own. The library is compiled with exception support and RTTI, as its consumers usually are, so a failed memory allocation inside it reaches the caller as `std::bad_alloc`. Every fallible function returns a `mybinlog::Status` (`mybinlog/status.h`) and delivers its result through a trailing out pointer, which it leaves untouched on failure unless its documentation says otherwise. Functions that return a `Status` are `[[nodiscard]]`.
 
 ## Status values
 

@@ -2,7 +2,7 @@
 
 libmybinlog is a C++17 library that decodes the MySQL and MariaDB binary log (binlog) wire format. It reads bytes the caller already holds, whether a binlog file or the event stream of a replication connection, and returns typed events: format descriptions, table maps, row images as structured values, GTIDs, queries and transaction boundaries.
 
-The library is built with `-fno-rtti`, reports failures as status values, has no virtual interfaces, and depends on zlib, with zstd as an optional extra.
+The library reports failures as status values, has no virtual interfaces, and depends on zlib, with zstd as an optional extra.
 
 ## What it is not
 
