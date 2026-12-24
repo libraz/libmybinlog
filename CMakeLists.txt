@@ -95,7 +95,6 @@ function(mybinlog_add_library kind)
   )
   target_compile_features(${target} PUBLIC cxx_std_17)
   target_compile_options(${target} PRIVATE
-    -fno-exceptions
     -fno-rtti
     -Wall
     -Wextra
